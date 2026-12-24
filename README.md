@@ -25,7 +25,7 @@ before: results through two days earlier, and each team's last known lineup.
 
 Guessing lineups from each team's last 3 or 5 games instead gave 56.0% and 54.7%, so treat the
 edge as mid-50s at best. The live app also removes players listed as out and adds back rested
-regulars, which could not be tested on past injury reports.
+regulars and those just off the injury list, which could not be tested on past injury reports.
 
 Break-even at -110 is 52.4%. Against lines close to tipoff (2023-26), 3+ point gaps won about 52%,
 so the value is only in early totals. Spreads showed none. Two seasons is not proof: the paper log

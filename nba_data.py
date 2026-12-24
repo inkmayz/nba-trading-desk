@@ -203,19 +203,26 @@ def injured(key, players):
     return d.dropna(subset=["athlete_id"]).astype({"athlete_id": int})
 
 
-def returning(games, players, out):
+def roster(games, players):
+    """Every player this season: current team, recent minutes and whether he played last game."""
+    p = players.merge(games[["game_id", "date"]], on="game_id").sort_values(["date", "game_id"])
+    days = p.groupby("team_id").date.unique().map(sorted)
+    rows = []
+    for i, d in p.groupby("athlete_id"):
+        team = d.team_id.iloc[-1]
+        mine, played = d[d.team_id == team], days[team]
+        rows.append({"athlete_id": int(i), "team_id": int(team), "name": d.name.iloc[-1],
+                     "games": len(mine), "minutes": mine.minutes.tail(5).mean(),
+                     "missed": sum(x > mine.date.iloc[-1] for x in played),
+                     "recent": int(mine.date.isin(played[-6:-1]).sum())})
+    return pd.DataFrame(rows, columns=["athlete_id", "team_id", "name", "games", "minutes", "missed", "recent"])
+
+
+def returning(everyone, out):
     """Regulars who missed their team's last game but are not listed as out.
 
-    A regular averaged 12+ minutes over at least 2 of the 5 games before it.
-    Returns (team id, athlete id, name) rows.
+    Either 12+ minutes a game and at least 2 of the 5 games before it, or, after
+    a longer absence, 20+ minutes a game over 5 or more games.
     """
-    p = players.merge(games[["game_id", "date"]], on="game_id")
-    team_now = p.sort_values("date").groupby("athlete_id").team_id.last()
-    rows = []
-    for t, d in p.groupby("team_id"):
-        days = sorted(d.date.unique())
-        last, before = d[d.date == days[-1]], d[d.date.isin(days[-6:-1])]
-        r = before.groupby(["athlete_id", "name"]).minutes.agg(["mean", "size"]).reset_index()
-        r = r[(r["mean"] >= 12) & (r["size"] >= 2) & ~r.athlete_id.isin(last.athlete_id) & ~r.athlete_id.isin(out)]
-        rows += [(int(t), int(x.athlete_id), x.name) for x in r.itertuples(index=False) if team_now[x.athlete_id] == t]
-    return rows
+    r = everyone[(everyone.missed > 0) & ~everyone.athlete_id.isin(out)]
+    return r[((r.minutes >= 12) & (r.recent >= 2)) | ((r.minutes >= 20) & (r.games >= 5))]

@@ -62,14 +62,25 @@ def test_rested_regulars_are_added_back():
     g, b = league()
     last = b.game_id[b.team_id == 6].max()
     rested = b[~((b.game_id == last) & (b.athlete_id == 600))]
-    assert nba_data.returning(g, rested, set()) == [(6, 600, "P60")]
-    assert nba_data.returning(g, rested, {600}) == []
+    everyone = nba_data.roster(g, rested)
+    assert list(nba_data.returning(everyone, set()).name) == ["P60"]
+    assert nba_data.returning(everyone, {600}).empty
     i = g.game_id.max() + 1
     row = g.iloc[[-1]].assign(game_id=i, date=g.date.max() + DAY, done=False, home_id=6, away_id=1)
     g = pd.concat([g, row], ignore_index=True)
     without, with_him = (nba_model.walk(g, rested, nba_model.new_state(), back=k)[0].player_margin.iloc[-1]
                          for k in ([], [(6, 600)]))
     assert with_him > without
+
+
+def test_long_absences_end_when_a_regular_leaves_the_injury_list():
+    g, b = league()
+    late = b.game_id.isin(g.game_id[g.date >= g.date.unique()[15]])
+    gone = b[~(late & b.athlete_id.isin([600, 607]))]  # a starter and a deep reserve
+    everyone = nba_data.roster(g, gone)
+    assert everyone.set_index("athlete_id").missed[600] == 15
+    assert nba_data.returning(everyone, {600}).empty
+    assert list(nba_data.returning(everyone, set()).athlete_id) == [600]
 
 
 def test_state_survives_saving(tmp_path):
