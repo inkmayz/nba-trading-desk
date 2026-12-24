@@ -33,7 +33,7 @@ def load_data():
 @st.cache_data(ttl=3600, show_spinner="Rating every player and team...")
 def load_model(out, back, day):
     games, players, state, weights = load_data()
-    f, state = nba_model.walk(games, players, state, out=out, back=back)
+    f, state = nba_model.walk(games, players, state, out=out, back=back, finished=False)
     return nba_model.predict(f, weights), state
 
 

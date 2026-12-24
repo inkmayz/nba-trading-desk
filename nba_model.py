@@ -8,6 +8,7 @@ import copy
 
 import numpy as np
 import pandas as pd
+from threadpoolctl import threadpool_limits
 
 BOX = ["pts", "m3", "a3", "ftm", "fta", "poss"]
 MARGIN = ["raw_margin", "gs_diff", "pm_diff", "b2b_home", "b2b_away", "tired_home", "tired_away", "altitude",
@@ -46,7 +47,13 @@ def _fade(days, half):
     return 0.5 ** (days / half)
 
 
-def walk(games, box, state, lag=1, out=(), back=()):
+def walk(games, box, state, lag=1, out=(), back=(), finished=True):
+    # On a small shared server, one math thread per visible core stalls everything.
+    with threadpool_limits(1):
+        return _walk(games, box, state, lag, out, back, finished)
+
+
+def _walk(games, box, state, lag, out, back, finished):
     """Predictive features for one season's games, and the state after it.
 
     `games`: date-ordered, with team ids, `done`, and box totals when played.
@@ -54,6 +61,7 @@ def walk(games, box, state, lag=1, out=(), back=()):
     `lag`: a game can use results from at least this many days earlier.
     `out`: athlete ids removed from the lineups of unplayed games.
     `back`: (team id, athlete id) pairs added to them.
+    `finished`: False skips predicting finished games, which is much faster.
     """
     s = copy.deepcopy(state)
     g = games.reset_index(drop=True)
@@ -158,14 +166,22 @@ def walk(games, box, state, lag=1, out=(), back=()):
     days = np.unique(dates)
     queue = [d for d in days if done[dates == d].any()]
     recent, previous, F = {}, None, np.full((len(g), 15), np.nan)
+    stale = False
     for d in days:
         fresh = False
         while queue and queue[0] <= d - np.timedelta64(lag, "D"):
             q = queue.pop(0)
             learn(np.where((dates == q) & done)[0], q, previous)
             previous, fresh = q, True
-        if fresh:
+        stale |= fresh
+        if not finished and done[dates == d].all():
+            for i in np.where(dates == d)[0]:
+                for t in (h[i], a[i]):
+                    recent.setdefault(t, []).append(d)
+            continue
+        if stale:
             solve()
+            stale = False
         e, c, pm, pt = x["eff"], x["pace"], x["margin"], x["total"]
         for i in np.where(dates == d)[0]:
             poss = c[n] + c[h[i]] + c[a[i]]
