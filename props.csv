@@ -1,0 +1,3 @@
+game_id,start,game,athlete_id,player,prop,line,price,book,model,win_pct,edge,logged_at,next_seen,next_line,next_price,last_line,last_price,actual,result
+401909098,2026-12-25T19:30Z,Miami Heat at Boston Celtics,3032977,Giannis Antetokounmpo,rebounds,12.5,103,draftkings,11.1,49.8,1.1,2026-12-24T16:14Z,,,,,,,
+401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,4431678,Tyrese Maxey,points_assists,30.5,-108,draftkings,27.0,52.2,0.6,2026-12-24T16:14Z,,,,,,,

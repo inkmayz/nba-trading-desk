@@ -17,19 +17,24 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy pyarrow requests threadpoolctl
+      - run: pip install pandas numpy pyarrow requests threadpoolctl scipy joblib scikit-learn==1.10.0
       - run: python daily.py
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+      - name: Player props
+        continue-on-error: true  # a props problem should not lose the totals log
+        run: python nba_props.py
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
       - name: Save the pick log
         run: |
-          git add picks.csv
+          git add picks.csv props.csv
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
