@@ -122,7 +122,8 @@ def main():
         raise SystemExit(problem)
     hurt = nba_data.injured(key, players)
     out = set(hurt.athlete_id[hurt.status.str.lower() == "out"])
-    back = [(t, i) for t, i, _ in nba_data.returning(games, players, out)]
+    back = nba_data.returning(nba_data.roster(games, players), out)
+    back = list(zip(back.team_id, back.athlete_id))
     f, state = nba_model.walk(games, players, state, out=out, back=back)
     b = board(nba_model.predict(f, weights), books, now)
     log = add_picks(update(read_log(), games, b), b, now)

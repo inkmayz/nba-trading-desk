@@ -75,17 +75,23 @@ with screen:
         st.warning(f"{problem} Predicted scores still work, but there are no lines to compare.")
     soon = nba_data.upcoming(games, now)
     teams = set(soon.home_id) | set(soon.away_id)
-    latest = players[players.team_id.isin(teams)].drop_duplicates("athlete_id", keep="last")
-    names = dict(zip(latest.athlete_id, latest.name))
-    extra = st.multiselect("Anyone else out? (listed injuries are already removed)",
-                           sorted(set(names) - listed, key=names.get), format_func=names.get)
+    everyone = nba_data.roster(games, players)
+    everyone = everyone[everyone.team_id.isin(teams)].set_index("athlete_id", drop=False)
+    names = everyone.name.to_dict()
     # Without the injury list there is no telling a rest day from an injury.
-    back = [] if hurt is None else [b for b in nba_data.returning(games, players, listed) if b[0] in teams]
-    predicted, state = load_model(tuple(sorted(int(i) for i in listed | set(extra))),
-                                  tuple(b[:2] for b in back), day)
-    if back:
-        st.caption("Missed their last game but not listed as out, so assumed to play: "
-                   + ", ".join(b[2] for b in back) + ".")
+    back = everyone.iloc[:0] if hurt is None else nba_data.returning(everyone, listed)
+    assumed = (set(everyone.athlete_id[everyone.missed == 0]) | set(back.athlete_id)) - listed
+    extra = set(st.multiselect("Anyone else out? (listed injuries are already removed)",
+                               sorted(assumed, key=names.get), format_func=names.get))
+    playing = set(st.multiselect("Actually playing? (players the app has out)",
+                                 sorted(set(names) - assumed, key=names.get), format_func=names.get,
+                                 help="Use this when the news says someone is back. It changes what you see here, "
+                                      "not the automatic paper log."))
+    joining = everyone[everyone.athlete_id.isin((set(back.athlete_id) - extra) | playing)]
+    predicted, state = load_model(tuple(sorted(int(i) for i in (listed | extra) - playing)),
+                                  tuple((int(t), int(i)) for t, i in zip(joining.team_id, joining.athlete_id)), day)
+    if len(back):
+        st.caption("Missed their last game but not listed as out, so assumed to play: " + ", ".join(back.name) + ".")
     soon = nba_data.upcoming(predicted, now)
     home, away = (soon.pred_total + soon.pred_margin) / 2, (soon.pred_total - soon.pred_margin) / 2
     scores = soon.assign(score=[f"{a.split()[-1]} {x:.0f}, {h.split()[-1]} {y:.0f}" for a, x, h, y in
