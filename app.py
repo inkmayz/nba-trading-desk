@@ -1,0 +1,147 @@
+import hashlib
+import importlib
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+import daily
+import nba_data
+import nba_model
+
+st.set_page_config(page_title="NBA Trading Desk", page_icon="🏀", layout="wide")
+
+# After a merge, Streamlit can run the new app.py with old modules or saved
+# tables still in memory. Reload both whenever the files have changed.
+MODULES = (nba_model, nba_data, daily)
+code_version = hashlib.sha256(b"".join(Path(m.__file__).read_bytes() for m in MODULES)).hexdigest()
+if getattr(daily, "code_version", None) != code_version:
+    for module in MODULES:
+        importlib.reload(module)
+    st.cache_data.clear()
+    daily.code_version = code_version
+
+st.title("🏀 NBA TRADING DESK")
+st.caption("Predicted scores against the betting lines. Paper bets only while we find out if the early totals hold up.")
+
+
+@st.cache_data(ttl=3600, show_spinner="Loading games...")
+def load_data():
+    return nba_data.load(pd.Timestamp.now("UTC"))
+
+
+@st.cache_data(ttl=3600, show_spinner="Rating every player and team...")
+def load_model(out, back, day):
+    games, players, state, weights = load_data()
+    f, state = nba_model.walk(games, players, state, out=out, back=back)
+    return nba_model.predict(f, weights), state
+
+
+@st.cache_data(ttl=900, show_spinner="Getting current lines (can take a minute)...")
+def load_lines(key, day):
+    return nba_data.lines(load_data()[0], key, pd.Timestamp.now("UTC"))
+
+
+@st.cache_data(ttl=1800, show_spinner="Checking injuries (can take a minute)...")
+def load_injuries(key, day):
+    return nba_data.injured(key, load_data()[1])
+
+
+try:
+    key = st.secrets["BALLDONTLIE_API_KEY"]
+except (KeyError, FileNotFoundError):  # key missing, or no secrets saved at all
+    key = ""
+try:
+    games, players, _, _ = load_data()
+except Exception as error:
+    st.error(f"Could not load the data: {error}")
+    st.stop()
+now, day = pd.Timestamp.now("UTC"), str(games.date[games.done].max())
+books, problem = load_lines(key, day)
+hurt = None
+if not problem:
+    try:
+        hurt = load_injuries(key, day)
+    except Exception:
+        st.warning("Could not get injuries, so nobody is assumed out.")
+listed = set() if hurt is None else set(hurt.athlete_id[hurt.status.str.lower() == "out"])
+
+screen, past, ratings = st.tabs(["Next Games", "Past Results", "Team Ratings"])
+
+with screen:
+    if games.done.any():
+        st.caption(f"Includes games through {games.date[games.done].max():%B %d, %Y}. New results arrive each morning.")
+    if problem:
+        st.warning(f"{problem} Predicted scores still work, but there are no lines to compare.")
+    soon = nba_data.upcoming(games, now)
+    teams = set(soon.home_id) | set(soon.away_id)
+    latest = players[players.team_id.isin(teams)].drop_duplicates("athlete_id", keep="last")
+    names = dict(zip(latest.athlete_id, latest.name))
+    extra = st.multiselect("Anyone else out? (listed injuries are already removed)",
+                           sorted(set(names) - listed, key=names.get), format_func=names.get)
+    # Without the injury list there is no telling a rest day from an injury.
+    back = [] if hurt is None else [b for b in nba_data.returning(games, players, listed) if b[0] in teams]
+    predicted, state = load_model(tuple(sorted(int(i) for i in listed | set(extra))),
+                                  tuple(b[:2] for b in back), day)
+    if back:
+        st.caption("Missed their last game but not listed as out, so assumed to play: "
+                   + ", ".join(b[2] for b in back) + ".")
+    soon = nba_data.upcoming(predicted, now)
+    home, away = (soon.pred_total + soon.pred_margin) / 2, (soon.pred_total - soon.pred_margin) / 2
+    scores = soon.assign(score=[f"{a.split()[-1]} {x:.0f}, {h.split()[-1]} {y:.0f}" for a, x, h, y in
+                                zip(soon.away, away, soon.home, home)]).set_index("game_id").score
+    when = lambda t: t.dt.tz_convert("America/New_York").dt.strftime("%a %-m/%-d %-I:%M %p")
+    view = daily.board(predicted, books, now)
+    if view.empty:
+        st.dataframe(pd.DataFrame({"predicted score": scores.values, "start (ET)": when(soon.start).values}),
+                     width="stretch", hide_index=True)
+    else:
+        view = view.assign(flag=daily.worth_logging(view, now).map({True: "✅", False: ""}),
+                           when=when(view.start), score=view.game_id.map(scores))
+        for market, title in (("total", "Totals"), ("spread", "Spreads (no value found, for information only)")):
+            st.subheader(title)
+            columns = (["flag", "pick", "win_pct"] if market == "total" else ["pick"]) + [
+                "gap", "model", "book", "score", "when"]
+            st.dataframe(view.loc[view.market == market, columns], width="stretch", hide_index=True,
+                         column_config={"flag": "", "win_pct": "est. win %", "score": "predicted score",
+                                        "when": "start (ET)"})
+        st.caption(
+            f"✅ marks a total {daily.MIN_GAP:.0f}+ points from the model and {daily.EARLY_HOURS}+ hours before tipoff. "
+            "Those go in the paper log. In testing, the value was in the first totals posted, usually the evening "
+            f"before. By tipoff it was gone. You need {daily.BREAK_EVEN}% at -110. Est. win % is deliberately cautious.")
+    if hurt is not None:
+        with st.expander("Injury list for these teams"):
+            st.dataframe(hurt[hurt.athlete_id.isin(names)][["player", "status", "back", "note"]],
+                         width="stretch", hide_index=True)
+            st.caption("Players listed as Out are removed. Everyone else who has been playing regularly is assumed to play.")
+
+    st.subheader("Paper Bet Record")
+    log = daily.read_log()
+    if log.empty:
+        st.info("No picks logged yet. The scheduled GitHub job adds them when a gap is big enough.")
+    else:
+        st.dataframe(pd.DataFrame([daily.summary(log)]), width="stretch", hide_index=True)
+        with st.expander("All picks"):
+            st.dataframe(log[["start", "away", "home", "pick", "book", "model", "gap", "latest", "clv",
+                              "result"]].iloc[::-1], width="stretch", hide_index=True)
+
+with past:
+    results = daily.past_results()
+    label = {2026: "2025-26 (from November)", 2027: "2026-27 (through December 22)"}
+    season = st.selectbox("Season", ["Both"] + sorted(label, reverse=True), format_func=lambda s: label.get(s, s))
+    shown = results if season == "Both" else results[results.season == season]
+    st.dataframe(pd.DataFrame([{"totals": f"gap {t}+", **daily.record(shown[shown.gap >= t])} for t in (3, 4, 6)]
+                              + [{"totals": "every game", **daily.record(shown)}]), width="stretch", hide_index=True)
+    st.caption("A test, not real bets. Opening totals, using only what the model would have known the evening before. "
+               "It does not know about injuries announced since each team's last game.")
+    marks = {"win": "✅", "loss": "❌", "push": "➖"}
+    d = shown[shown.gap >= daily.MIN_GAP].sort_values("date", ascending=False)
+    st.dataframe(d.assign(mark=d.result.map(marks), gap=d.gap.round(1), model=d.model.round(1), date=d.date.dt.strftime("%Y-%m-%d"))[
+        ["mark", "date", "pick", "total", "gap", "model", "game"]], width="stretch", hide_index=True,
+        column_config={"mark": "result", "total": "final total"})
+
+with ratings:
+    st.dataframe(nba_model.ratings(state, dict(zip(games.home_id, games.home))).round(1),
+                 width="stretch", hide_index=True)
+    st.caption("Points per 100 possessions better than average. Higher is better in every column except pace, which "
+               "is possessions per game above average.")

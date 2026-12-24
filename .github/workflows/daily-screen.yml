@@ -1,0 +1,38 @@
+name: Daily screen
+
+on:
+  schedule:
+    # In season (UTC): hourly in the evening, when the next day's totals post
+    # and today's games tip off, plus twice during the day.
+    - cron: "37 14,18,21,22,23 * 1-6,10-12 *"
+    - cron: "37 0-4 * 1-6,10-12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-screen
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy pyarrow requests
+      - run: python daily.py
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+      - name: Save the pick log
+        run: |
+          git add picks.csv
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update pick log"
+          git pull --rebase
+          git push
