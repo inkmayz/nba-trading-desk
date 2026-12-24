@@ -30,7 +30,13 @@ def load_data():
     return nba_data.load(pd.Timestamp.now("UTC"))
 
 
-@st.cache_data(ttl=3600, show_spinner="Rating every player and team...")
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_roster(day):
+    games, players, _, _ = load_data()
+    return nba_data.roster(games, players)
+
+
+@st.cache_data(ttl=3600, max_entries=20, show_spinner="Rating every player and team...")
 def load_model(out, back, day):
     games, players, state, weights = load_data()
     f, state = nba_model.walk(games, players, state, out=out, back=back, finished=False)
@@ -75,7 +81,7 @@ with screen:
         st.warning(f"{problem} Predicted scores still work, but there are no lines to compare.")
     soon = nba_data.upcoming(games, now)
     teams = set(soon.home_id) | set(soon.away_id)
-    everyone = nba_data.roster(games, players)
+    everyone = load_roster(day)
     everyone = everyone[everyone.team_id.isin(teams)].set_index("athlete_id", drop=False)
     names = everyone.name.to_dict()
     # Without the injury list there is no telling a rest day from an injury.
