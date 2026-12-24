@@ -58,6 +58,18 @@ def test_unplayed_games_use_the_last_lineup_less_anyone_out():
     assert max(state["teams"], key=lambda t: state["teams"][t][0]) == 6
 
 
+def test_skipping_finished_games_changes_nothing_else():
+    g, b = league()
+    last = g.date == g.date.max()
+    g.loc[last, "done"] = False
+    b = b[~b.game_id.isin(g.game_id[last])]
+    slow, s1 = nba_model.walk(g, b, nba_model.new_state())
+    fast, s2 = nba_model.walk(g, b, nba_model.new_state(), finished=False)
+    columns = nba_model.MARGIN + nba_model.TOTAL
+    assert (slow.loc[last, columns] - fast.loc[last, columns]).abs().max().max() < 1e-9
+    assert abs(s1["total"] - s2["total"]) < 1e-9
+
+
 def test_rested_regulars_are_added_back():
     g, b = league()
     last = b.game_id[b.team_id == 6].max()
