@@ -6,7 +6,9 @@ NBA score predictions compared with betting totals and spreads. Paper bets only.
 - `nba_data.py`: free ESPN box scores (updated each morning), and sportsbook lines and injuries
   from balldontlie.
 - `daily.py`: the paper log (`picks.csv`) and grading. GitHub runs it on a schedule.
+- `nba_props.py`: player prop projections and the paper log of unders (`props.csv`).
 - `app.py`: the Streamlit app.
+- `build_props.py`: refits the prop projections (`data/props.joblib`). Once a year, in September.
 - `build.py`: rebuilds `data/state.json`, where the season starts from. Once a year, in September.
 
 The balldontlie key goes in `BALLDONTLIE_API_KEY`, in Streamlit Secrets and in GitHub Actions
@@ -30,3 +32,16 @@ regulars and those just off the injury list, which could not be tested on past i
 Break-even at -110 is 52.4%. Against lines close to tipoff (2023-26), 3+ point gaps won about 52%,
 so the value is only in early totals. Spreads showed none. Two seasons is not proof: the paper log
 is the real test.
+
+### Player props
+
+Projections are fitted on earlier seasons and combined with the sportsbook's own price using weights
+fitted on 2025-26. First under with any edge at opening prices, one per player per game, 2026-27
+through December 23: 1,463 bets, 53.4% wins, +7.8% per bet (margin of error about 5.6). With weights
+fitted on only the first half of 2025-26, the second half gave +6.8% (about 4.8). Betting every under
+lost 3-4%.
+
+Several versions were tried, so expect less. Opening prices may be gone before anyone can bet them;
+`next_line` and `next_price` record what the same sportsbook offered on the following run. Bally Bet
+is left out because its first-quarter points are labeled as full game, and Betway because its old
+results looked too good.
