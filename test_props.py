@@ -82,3 +82,31 @@ def test_logging_checking_and_grading():
 @pytest.mark.parametrize("american,total", [(100, 2.0), (-110, 1.909), (150, 2.5)])
 def test_payouts(american, total):
     assert props.pays(pd.Series([american]))[0] == pytest.approx(total, abs=.001)
+
+
+def test_an_absent_starter_leaves_more_work_and_a_return_takes_it_back():
+    games, _, lines = league()
+    games["done"] = True
+    star, late = 7, games.game_id[games.home_id == 0].iloc[-3:].tolist()
+    box = lines[~((lines.athlete_id == star) & lines.game_id.isin(late[:2]))]
+    f = props.features(box, games).set_index(["game_id", "athlete_id"])
+    assert f.d4_minutes[late[0], 3] == pytest.approx(27) and f.d4_minutes[late[2], 3] < -5
+    assert f.d4_minutes[late[0], 103] == pytest.approx(0)  # the other team
+
+
+def test_who_is_missing():
+    games, before, _ = league()
+    last = games.game_id[games.done & (games.home_id == 0)].iloc[-1]
+    before = before[~((before.game_id == last) & before.athlete_id.isin([6, 7]))]
+    out, back, _ = props.missing_now(before, games, {7}, [5])
+    assert 7 in out and 6 in back and 5 not in out  # listed out; missed a game but not listed
+    out, back, _ = props.missing_now(before, games, {7}, [7])
+    assert 7 in out  # an official listing beats an old price
+
+
+def test_open_picks_get_the_latest_news():
+    log = pd.DataFrame([{"game_id": 1, "athlete_id": i, "prop": "points", "model": 10.0} for i in (5, 6)]).reindex(columns=props.COLUMNS)
+    roles = pd.DataFrame([{"game_id": 1, "athlete_id": 5, "prop": "points", "model": 14.0, "note": "Star out (+40%)"}])
+    new = props.refresh_notes(log, roles, {6})
+    assert new.now_model[0] == 14.0 and new.note[0] == "Star out (+40%)" and new.model[0] == 10.0
+    assert "out" in new.note[1]

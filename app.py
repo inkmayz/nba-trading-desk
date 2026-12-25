@@ -151,13 +151,20 @@ with props:
     else:
         latest = ["not checked again yet" if pd.isna(s) else "taken down" if pd.isna(x) else f"{x:g} at {odds(y)}"
                   for s, x, y in zip(ahead.next_seen, ahead.last_line, ahead.last_price)]
-        st.dataframe(ahead.assign(pick=named(ahead), price=ahead.price.map(odds), now=latest,
+        # A new role, or a projection that has climbed since the pick, weakens an under.
+        now_model, note = pd.to_numeric(ahead.now_model), ahead.note.fillna("").astype(str)
+        alert = (now_model > 1.08 * ahead["model"]) | note.str.contains(r"First game|\+|out$")
+        st.dataframe(ahead.assign(alert=alert.map({True: "⚠️", False: ""}), note=note, now_model=now_model,
+                                  pick=named(ahead), price=ahead.price.map(odds), now=latest,
                                   when=ahead.start.dt.tz_convert("America/New_York").dt.strftime("%a %-m/%-d %-I:%M %p"))[
-            ["player", "pick", "price", "book", "now", "model", "edge", "game", "when"]], width="stretch",
-            hide_index=True, column_config={"now": "latest at that book", "edge": "edge %", "model": "projection",
-                                            "when": "start (ET)"})
-    st.caption("If the latest line is lower or the price is worse than the pick, the value may be gone. Skip a player "
-               "if big lineup news came out after the pick.")
+            ["alert", "player", "pick", "price", "book", "now", "model", "now_model", "note", "edge", "game", "when"]],
+            width="stretch", hide_index=True, column_config={
+                "alert": "", "now": "latest at that book", "edge": "edge %", "model": "projection at pick",
+                "now_model": st.column_config.NumberColumn("projection now", format="%.1f"), "note": "role change",
+                "when": "start (ET)"})
+    st.caption("⚠️ means be careful: a regular teammate is out, the player is just back, or the projection has gone up "
+               "since the pick. The role change column says why. Injuries are checked on every run. If the latest line is "
+               "lower or the price is worse than the pick, the value may be gone.")
     st.subheader("Props Paper Record")
     if len(plog):
         st.dataframe(pd.DataFrame([nba_props.summary(plog)]), width="stretch", hide_index=True)
@@ -169,7 +176,7 @@ with props:
                     ["result", "date", "player", "pick", "actual", "price", "book", "edge"]],
                     width="stretch", hide_index=True)
     st.caption("Still there next check is how often the same sportsbook had the same bet, or a better one, on the next "
-               "run. In testing on opening prices, these made about 7% per bet, but nobody knows yet whether you could "
+               "run. In testing on opening prices, these made about 6% per bet, but nobody knows yet whether you could "
                "really get those prices. Void means the player did not play.")
 
 with past:
