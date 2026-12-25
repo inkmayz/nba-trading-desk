@@ -45,6 +45,11 @@ about 4.6). The version without role changes made +7.8% on 1,463 bets, which is 
 difference, but its projections missed by more: 10-18% worse fit where a role grew. Betting every under
 lost 3-4%.
 
+Edges of 2% or more made +10.7% per bet in the second half of 2025-26 (606 bets) and +15.5% in 2026-27
+(930), against +10.4% and +7.6% for all picks. Edges under 0.5% made nothing in either season.
+The app marks picks at 2% or more with a star and keeps a separate record. Of 246 ways of splitting the
+NBA and NFL picks, edge was the only one that clearly held up in both seasons.
+
 Several versions were tried, so expect less. Opening prices may be gone before anyone can bet them;
 `next_line` and `next_price` record what the same sportsbook offered on the following run. Bally Bet
 is left out because its first-quarter points are labeled as full game, and Betway because its old
