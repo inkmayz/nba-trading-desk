@@ -35,14 +35,20 @@ SPREAD = {"assists": (1.368, -.019), "blocks": (1.053, .095), "points": (4.461, 
           "points_rebounds_assists": (5.375, -.088), "rebounds": (1.559, -.02),
           "rebounds_assists": (2.194, -.061), "steals": (1.296, -.166), "threes": (1.291, -.046)}
 # Log-odds of the over: constant, weight on the sportsbook, extra weight on the model (fitted on 2025-26).
-BLEND = (-0.033, 0.959, 0.130)
+# Fitted as if only absences from the team's last game were known, which is cautious.
+BLEND = (-0.025, 0.954, 0.162)
+# Recent workload that can go missing from a lineup, and what the projection sees of it.
+LOAD = ["minutes", "fga", "pts", "reb", "ast", "fg3a", "starter"]
+GONE = [f"d{h}_{c}" for h in (4, 20) for c in LOAD]
+REGULAR, CHANGED = 20, .08  # minutes a teammate must average, and projection change, to mention it
 # Bally Bet labels first-quarter points as full game; Betway's old prices looked wrong too.
 SKIP_BOOKS = ("ballybet", "betway", *nba_data.NOT_BOOKS)
 # Spelled differently by the two sources.
 ALIAS = {"airious bailey": "ace bailey", "alexandre sarr": "alex sarr", "carlton carrington": "bub carrington",
          "nahshon hyland": "bones hyland", "nicolas claxton": "nic claxton"}
 COLUMNS = ["game_id", "start", "game", "athlete_id", "player", "prop", "line", "price", "book", "model", "win_pct",
-           "edge", "logged_at", "next_seen", "next_line", "next_price", "last_line", "last_price", "actual", "result"]
+           "edge", "logged_at", "next_seen", "next_line", "next_price", "last_line", "last_price", "actual", "result",
+           "note", "now_model"]
 
 
 def stat_lines(player_box, games):
@@ -72,6 +78,32 @@ def next_games(p, games, now):
     return pd.concat(rows, ignore_index=True) if rows else latest.iloc[:0].assign(game_id=0)
 
 
+def absences(p):
+    """How much teammates' workload is missing from each game, against the player's own recent games.
+
+    Each team's absent players count at their recent averages. Above zero means more is missing
+    than usual (a starter is out), below zero means someone is back. Needs one season or more,
+    in date order, with only the players who play (or are expected to) in each game.
+    """
+    keep, k = .5 ** (1 / 12), len(LOAD)
+    who, load, seasons = p.athlete_id.values, p[LOAD].fillna(0).values.astype(float), p.season.values
+    gone, season = np.zeros((len(p), k)), None
+    for (_, _, team), rows in p.groupby(["date", "game_id", "team_id"]).indices.items():
+        if seasons[rows[0]] != season:
+            season, squad, usual = seasons[rows[0]], {}, {}  # nobody counts until he has played this season
+        here = set(who[rows])
+        gone[rows] = sum((usual[i][1] / usual[i][2] for i in squad.get(team, ()) if i not in here), np.zeros(k))
+        for j in rows:
+            old, total, weight = usual.get(who[j], (team, np.zeros(k), 0.0))
+            squad.setdefault(old, set()).discard(who[j])
+            squad.setdefault(team, set()).add(who[j])
+            usual[who[j]] = (team, total * keep + load[j], weight * keep + 1)
+    gone = pd.DataFrame(gone, index=p.index, columns=LOAD)
+    by = gone.groupby(p.athlete_id, sort=False)
+    return pd.concat([(gone - by.transform(lambda v, h=h: v.shift().ewm(halflife=h).mean())).add_prefix(f"d{h}_")
+                      for h in (4, 20)], axis=1)
+
+
 def features(p, games):
     """What was known about each player and opponent before each game."""
     p = p.merge(games[["game_id", "season", "date", "home_id", "away_id", "poss_h"]], on="game_id")
@@ -82,6 +114,7 @@ def features(p, games):
     recent = lambda c, h: by[c].transform(lambda s: s.shift().ewm(halflife=h).mean())
     p["min3"], p["min12"], p["last_min"] = recent("minutes", 3), recent("minutes", 12), by.minutes.shift()
     p["st5"], p["n"], p["ns"] = recent("starter", 3), by.cumcount(), p.groupby(["athlete_id", "season"]).cumcount()
+    p = pd.concat([p, absences(p)], axis=1)
     p["rest"] = (p.date - by.date.shift()).dt.days.clip(upper=15)
     minutes = recent("minutes", 25)
     for s in STATS + ["fga", "fta", "fg3a"]:
@@ -106,6 +139,7 @@ def inputs(p, prop):
             x[c + s] = p[c + s]
     extra = ["r_fga", "r_fta", "r_fg3a"] if "pts" in parts else ["r_fg3a"] if prop == "threes" else []
     x[extra] = p[extra]
+    x[GONE] = p[GONE]
     x["base"] = sum(p["r_" + s] for s in parts) * (p.min3 + p.min12) / 72
     return x
 
@@ -179,6 +213,48 @@ def quotes(games, p, key, now):
 
 def read_log(path=LOG):
     return (pd.read_csv(path) if Path(path).exists() else pd.DataFrame()).reindex(columns=COLUMNS)
+
+
+def missing_now(p, games, listed, quoted_ids):
+    """(players out, regulars expected back) for the next games, by athlete id."""
+    now_on = games[games.season == games.season.max()]
+    everyone = nba_data.roster(now_on, p[p.game_id.isin(now_on.game_id)])
+    # A player with prices up is expected to play, unless he is officially out.
+    back = set(nba_data.returning(everyone, listed).athlete_id) | (
+        set(everyone.athlete_id[everyone.missed > 0]) & (set(quoted_ids) - set(listed)))
+    return set(listed) | (set(everyone.athlete_id[everyone.missed > 0]) - back), back, everyone
+
+
+def changed_roles(table, models, out, back, everyone):
+    """Why each upcoming player's role looks different, blank when it does not."""
+    usual = project(table.assign(**{c: 0.0 for c in GONE}), models).rename(columns={"model": "usual"})
+    now = project(table, models).merge(usual, on=["game_id", "athlete_id", "prop"])
+    team = dict(zip(table.athlete_id, table.team_id))
+    big = everyone[everyone.minutes >= REGULAR].sort_values("minutes", ascending=False)
+    news = {t: ([f"{n} out" for i, n, m in zip(d.athlete_id, d.name, d.missed) if i in out and m <= 2],
+                [f"{n} back" for i, n in zip(d.athlete_id, d.name) if i in back]) for t, d in big.groupby("team_id")}
+    notes = []
+    for i, change in zip(now.athlete_id, now["model"] / now.usual - 1):
+        lost, found = news.get(team[i], ([], []))
+        parts = ["First game back"] if i in back else []
+        why = lost if change >= CHANGED else [x for x in found if i not in back] if change <= -CHANGED else []
+        if abs(change) >= CHANGED:
+            parts.append(f"{', '.join(why[:3]) or 'Teammates changed'} ({change:+.0%})")
+        notes.append("; ".join(parts))
+    return now.assign(note=notes).drop(columns="usual")
+
+
+def refresh_notes(log, roles, out):
+    """Latest projection and role news for picks still open."""
+    log, now = log.astype(object).copy(), roles.set_index(["game_id", "athlete_id", "prop"])
+    ahead = set(roles.game_id)
+    for i, r in log[log.result.isna()].iterrows():
+        at = (r.game_id, r.athlete_id, r["prop"])
+        if at in now.index:
+            log.at[i, "note"], log.at[i, "now_model"] = now.at[at, "note"] or np.nan, round(now.at[at, "model"], 1)
+        elif r.game_id in ahead and r.athlete_id in out:
+            log.at[i, "note"], log.at[i, "now_model"] = "Listed or assumed out", np.nan
+    return log
 
 
 def add_picks(log, priced, games, names, now):
@@ -275,9 +351,16 @@ def main():
         quoted = quotes(games.iloc[:0], p, key, now)
     log = update(read_log(), quoted, p, games, now)
     if len(quoted) and len(ahead):
+        hurt = nba_data.injured(key, p.drop_duplicates("athlete_id", keep="last"))
+        out, back, everyone = missing_now(p, games, set(hurt.athlete_id[hurt.status.str.lower() == "out"]),
+                                          quoted.athlete_id)
+        ahead, models = ahead[~ahead.athlete_id.isin(out)], joblib.load(MODELS)
         table = features(pd.concat([p, ahead], ignore_index=True), games)
         table = table[table.game_id.isin(ahead.game_id)]
-        priced = price(quoted.merge(project(table, joblib.load(MODELS)), on=["game_id", "athlete_id", "prop"]))
+        roles = changed_roles(table, models, out, back, everyone)
+        log = refresh_notes(log, roles, out)
+        priced = price(quoted.merge(roles, on=["game_id", "athlete_id", "prop"]))
+        priced = priced.assign(now_model=priced["model"].round(1), note=priced.note.replace("", np.nan))
         log = add_picks(log, priced, games, dict(zip(p.athlete_id, p.name)), now)
         print(f"{len(quoted)} prices, {len(priced)} usable")
     log.to_csv(LOG, index=False)

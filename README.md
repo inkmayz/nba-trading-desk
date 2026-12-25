@@ -36,9 +36,13 @@ is the real test.
 ### Player props
 
 Projections are fitted on earlier seasons and combined with the sportsbook's own price using weights
-fitted on 2025-26. First under with any edge at opening prices, one per player per game, 2026-27
-through December 23: 1,463 bets, 53.4% wins, +7.8% per bet (margin of error about 5.6). With weights
-fitted on only the first half of 2025-26, the second half gave +6.8% (about 4.8). Betting every under
+fitted on 2025-26. They account for teammates' missing workload: how much more (or less) is absent than
+in the player's own recent games. Out means listed as out, or missed the last game and not expected back.
+
+First under with any edge at opening prices, one per player per game, 2026-27 through December 23,
+counting only absences from the team's last game: 1,938 bets, 1,030-908, +6.5% per bet (margin of error
+about 4.6). The version without role changes made +7.8% on 1,463 bets, which is not a meaningful
+difference, but its projections missed by more: 10-18% worse fit where a role grew. Betting every under
 lost 3-4%.
 
 Several versions were tried, so expect less. Opening prices may be gone before anyone can bet them;
