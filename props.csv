@@ -1,3 +1,6 @@
 game_id,start,game,athlete_id,player,prop,line,price,book,model,win_pct,edge,logged_at,next_seen,next_line,next_price,last_line,last_price,actual,result
-401909098,2026-12-25T19:30Z,Miami Heat at Boston Celtics,3032977,Giannis Antetokounmpo,rebounds,12.5,103,draftkings,11.1,49.8,1.1,2026-12-24T16:14Z,2026-12-24T17:03Z,12.5,103,12.5,-125,,
-401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,4431678,Tyrese Maxey,points_assists,30.5,-108,draftkings,27.0,52.2,0.6,2026-12-24T16:14Z,2026-12-24T17:03Z,30.5,-112,30.5,-117,,
+401909098,2026-12-25T19:30Z,Miami Heat at Boston Celtics,3032977,Giannis Antetokounmpo,rebounds,12.5,103,draftkings,11.1,49.8,1.1,2026-12-24T16:14Z,2026-12-24T17:03Z,12.5,103,12.5,-136,,
+401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,4431678,Tyrese Maxey,points_assists,30.5,-108,draftkings,27.0,52.2,0.6,2026-12-24T16:14Z,2026-12-24T17:03Z,30.5,-112,30.5,-121,,
+401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,4066457,Austin Reaves,points_assists,34.5,-112,fanduel,29.2,54.0,2.2,2026-12-25T00:04Z,,,,,,,
+401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,5105637,Adem Bona,rebounds,5.5,100,fanduel,4.4,51.0,2.0,2026-12-25T00:04Z,,,,,,,
+401909100,2026-12-26T01:00Z,Oklahoma City Thunder at Minnesota Timberwolves,4431671,Jaden McDaniels,points,18.5,-102,fanduel,16.3,50.6,0.3,2026-12-25T00:04Z,,,,,,,
