@@ -50,6 +50,11 @@ Edges of 2% or more made +10.7% per bet in the second half of 2025-26 (606 bets)
 The app marks picks at 2% or more with a star and keeps a separate record. Of 246 ways of splitting the
 NBA and NFL picks, edge was the only one that clearly held up in both seasons.
 
+When the sportsbook later raised its line, picks with a 2%+ edge went 73-88 (-9.1% per bet) in 2026-27.
+When it lowered the line they went 166-101 (+18.5%). Betting the new higher line while the model still
+showed 2%+ went 73-83 (-14.8%). New lines were on record for only a minority of picks. The app marks
+raised lines and keeps a separate record.
+
 Several versions were tried, so expect less. Opening prices may be gone before anyone can bet them;
 `next_line` and `next_price` record what the same sportsbook offered on the following run. Bally Bet
 is left out because its first-quarter points are labeled as full game, and Betway because its old

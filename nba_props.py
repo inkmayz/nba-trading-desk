@@ -313,11 +313,17 @@ def strong(log):
     return pd.to_numeric(log.edge) >= STRONG
 
 
+def line_moved(log):
+    """How far the sportsbook's line has moved since the pick. Up is against an under."""
+    return pd.to_numeric(log.last_line) - pd.to_numeric(log.line)
+
+
 def records(log):
-    """Paper record for every pick, then split by edge."""
-    big = strong(log)
+    """Paper record for every pick, then split by edge and by where the line went."""
+    big, move = strong(log), line_moved(log)
     return pd.DataFrame([{"picks": name, **summary(part)} for name, part in
-                         (("All", log), (f"⭐ Edge {STRONG:g}%+", log[big]), (f"Edge under {STRONG:g}%", log[~big]))])
+                         (("All", log), (f"⭐ Edge {STRONG:g}%+", log[big]), (f"Edge under {STRONG:g}%", log[~big]),
+                          ("📈 Line went up", log[move > 0]), ("Line went down", log[move < 0]))])
 
 
 def summary(log):

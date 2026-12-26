@@ -114,5 +114,7 @@ def test_open_picks_get_the_latest_news():
 
 def test_records_split_by_edge():
     log = pd.DataFrame({"edge": [2.0, 5.0, 1.9], "result": ["win", "loss", "win"], "price": [100, -110, 100]}).reindex(columns=props.COLUMNS)
+    log["line"], log["last_line"] = 10.5, [11.5, 10.5, np.nan]
     r = props.records(log)
-    assert r.record.tolist() == ["2-1-0", "1-1-0", "1-0-0"] and r.units.tolist() == [1.0, 0.0, 1.0]
+    assert r.record.tolist() == ["2-1-0", "1-1-0", "1-0-0", "1-0-0", "0-0-0"]
+    assert r.units.tolist() == [1.0, 0.0, 1.0, 1.0, 0.0]

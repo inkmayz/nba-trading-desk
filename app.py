@@ -154,7 +154,8 @@ with props:
         # A new role, or a projection that has climbed since the pick, weakens an under.
         now_model, note = pd.to_numeric(ahead.now_model), ahead.note.fillna("").astype(str)
         alert = (now_model > 1.08 * ahead["model"]) | note.str.contains(r"First game|\+|out$")
-        st.dataframe(ahead.assign(alert=nba_props.strong(ahead).map({True: "⭐", False: ""}) + alert.map({True: "⚠️", False: ""}), note=note, now_model=now_model,
+        st.dataframe(ahead.assign(alert=nba_props.strong(ahead).map({True: "⭐", False: ""})
+                                  + (nba_props.line_moved(ahead) > 0).map({True: "📈", False: ""}) + alert.map({True: "⚠️", False: ""}), note=note, now_model=now_model,
                                   pick=named(ahead), price=ahead.price.map(odds), now=latest,
                                   when=ahead.start.dt.tz_convert("America/New_York").dt.strftime("%a %-m/%-d %-I:%M %p"))[
             ["alert", "player", "pick", "price", "book", "now", "model", "now_model", "note", "edge", "game", "when"]],
@@ -164,6 +165,8 @@ with props:
                 "when": "start (ET)"})
     st.caption(f"⭐ marks an edge of {nba_props.STRONG:g}% or more when the pick was saved. In testing, those did better in both "
                "seasons, but it is not proven live. With both marks, check the news before trusting the edge.")
+    st.caption("📈 means that sportsbook has raised its line since the pick, so the market disagrees with the under. "
+               "This season those lost money in testing, even at the new higher line. Best skipped.")
     st.caption("⚠️ means be careful: a regular teammate is out, the player is just back, or the projection has gone up "
                "since the pick. The role change column says why. Injuries are checked on every run. If the latest line is "
                "lower or the price is worse than the pick, the value may be gone.")
