@@ -20,23 +20,29 @@ game_id,start,game,athlete_id,player,prop,line,price,book,model,win_pct,edge,log
 401909098,2026-12-25T19:30Z,Miami Heat at Boston Celtics,4278053,Davion Mitchell,points,12.5,-111,draftkings,11.0,52.9,0.5,2026-12-25T05:29Z,2026-12-25T15:14Z,12.5,-112.0,12.5,-117.0,,,Teammates changed (-10%),11.0
 401909098,2026-12-25T19:30Z,Miami Heat at Boston Celtics,3064482,Bobby Portis,points,7.5,-120,fanatics,6.0,54.8,0.5,2026-12-25T05:29Z,2026-12-25T15:14Z,6.5,-120.0,6.5,-105.0,,,,6.0
 401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,5124612,VJ Edgecombe,points_rebounds,18.5,-108,draftkings,16.3,52.2,0.4,2026-12-25T05:29Z,2026-12-25T15:14Z,18.5,-106.0,18.5,-125.0,,,LeBron James back (-9%),16.3
-401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,2991139,Kris Dunn,points,5.5,-114,draftkings,4.9,53.4,0.2,2026-12-25T05:29Z,2026-12-25T15:14Z,5.5,-118.0,5.5,104,,,Rui Hachimura out (+18%),5.8
-401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,5175737,Yaxel Lendeborg,points,18.5,-105,fanatics,16.8,51.3,0.2,2026-12-25T05:29Z,2026-12-25T15:14Z,19.5,-125.0,18.5,-110,,,,16.8
+401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,2991139,Kris Dunn,points,5.5,-114,draftkings,4.9,53.4,0.2,2026-12-25T05:29Z,2026-12-25T15:14Z,5.5,-118.0,5.5,104.0,,,Rui Hachimura out (+18%),5.8
+401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,5175737,Yaxel Lendeborg,points,18.5,-105,fanatics,16.8,51.3,0.2,2026-12-25T05:29Z,2026-12-25T15:14Z,19.5,-125.0,18.5,-110.0,,,,16.8
 401909100,2026-12-26T01:00Z,Oklahoma City Thunder at Minnesota Timberwolves,3136196,Trey Lyles,points,9.5,-125,fanatics,7.7,55.6,0.1,2026-12-25T05:29Z,2026-12-25T15:14Z,9.5,-125.0,10.5,-125.0,,,"Jonathan Kuminga out, Terrence Shannon Jr. out (+19%)",9.2
-401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,3138196,Cameron Johnson,points,11.5,100,draftkings,10.8,50.1,0.1,2026-12-25T15:14Z,2026-12-25T19:19Z,12.5,-127.0,12.5,101,,,Rui Hachimura out (+10%),11.7
-401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,4432181,Julian Strawther,points_rebounds_assists,15.5,-115,fanatics,12.0,54.8,2.4,2026-12-25T19:19Z,2026-12-25T22:06Z,15.5,-115.0,15.5,-120,,,Rui Hachimura out (+12%),14.1
+401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,3138196,Cameron Johnson,points,11.5,100,draftkings,10.8,50.1,0.1,2026-12-25T15:14Z,2026-12-25T19:19Z,12.5,-127.0,12.5,101.0,,,Rui Hachimura out (+10%),11.7
+401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,4432181,Julian Strawther,points_rebounds_assists,15.5,-115,fanatics,12.0,54.8,2.4,2026-12-25T19:19Z,2026-12-25T22:06Z,15.5,-115.0,15.5,-120.0,,,Rui Hachimura out (+12%),14.1
 401909099,2026-12-25T22:00Z,Philadelphia 76ers at Los Angeles Lakers,4870562,Dominick Barlow,points,6.5,-120,fanatics,5.3,54.7,0.2,2026-12-25T19:19Z,,,,,,,,,5.3
 401909100,2026-12-26T01:00Z,Oklahoma City Thunder at Minnesota Timberwolves,4222252,Isaiah Hartenstein,points_rebounds,21.5,-110,draftkings,19.1,52.5,0.2,2026-12-25T19:19Z,2026-12-25T22:06Z,21.5,-114.0,21.5,-110.0,,,,19.1
 401909100,2026-12-26T01:00Z,Oklahoma City Thunder at Minnesota Timberwolves,4432247,Jaylen Clark,points_rebounds_assists,14.5,-120,fanatics,10.1,56.6,3.7,2026-12-25T22:06Z,2026-12-25T23:05Z,14.5,-120.0,14.5,-125.0,,,"Jonathan Kuminga out, Terrence Shannon Jr. out (+40%)",10.1
-401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,6589,Draymond Green,points_assists,11.5,105,betmgm,10.7,49.0,0.4,2026-12-25T22:06Z,2026-12-25T23:05Z,11.5,105.0,11.5,105,,,,10.7
+401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,6589,Draymond Green,points_assists,11.5,105,betmgm,10.7,49.0,0.4,2026-12-25T22:06Z,2026-12-25T23:05Z,11.5,105.0,11.5,105.0,,,,10.7
 401909100,2026-12-26T01:00Z,Oklahoma City Thunder at Minnesota Timberwolves,5174983,Aday Mara,rebounds,8.5,100,betparx,7.6,50.1,0.1,2026-12-25T22:06Z,2026-12-25T23:05Z,8.5,-114.0,8.5,-114.0,,,,7.6
-401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,4397040,Brandon Williams,points_rebounds,12.5,-115,fanduel,10.9,53.6,0.3,2026-12-26T01:37Z,2026-12-26T03:18Z,11.5,-108,11.5,-108,,,Teammates changed (-10%),10.9
-401910193,2026-12-27T01:00Z,Phoenix Suns at Dallas Mavericks,3907497,Dejounte Murray,assists,4.5,110,fanatics,3.6,49.5,3.9,2026-12-26T03:18Z,,,,,,,,Collin Gillespie back (-9%),3.6
-401910188,2026-12-26T20:30Z,Charlotte Hornets at Atlanta Hawks,4576060,Ryan Kalkbrenner,rebounds,7.5,114,fanduel,6.8,47.9,2.6,2026-12-26T03:18Z,,,,,,,,"Coby White out, Moussa Diabate out (+9%)",6.8
-401910191,2026-12-27T00:00Z,Toronto Raptors at Orlando Magic,3134908,Jakob Poeltl,rebounds,7.5,-105,fanatics,6.3,52.2,1.9,2026-12-26T03:18Z,,,,,,,,First game back,6.3
-401910190,2026-12-26T23:00Z,New Orleans Pelicans at Brooklyn Nets,3064514,Julius Randle,threes,1.5,130,fanatics,1.5,44.1,1.5,2026-12-26T03:18Z,,,,,,,,,1.5
-401910191,2026-12-27T00:00Z,Toronto Raptors at Orlando Magic,4395724,Immanuel Quickley,points,19.5,-120,fanatics,16.3,55.0,0.8,2026-12-26T03:18Z,,,,,,,,,16.3
-401910187,2026-12-26T18:00Z,Portland Trail Blazers at Washington Wizards,5142718,AJ Dybantsa,points,17.5,-101,draftkings,16.1,50.5,0.6,2026-12-26T03:18Z,,,,,,,,,16.1
-401910189,2026-12-26T22:00Z,Indiana Pacers at Utah Jazz,4395712,Andrew Nembhard,points,14.5,-110,fanatics,12.7,52.5,0.2,2026-12-26T03:18Z,,,,,,,,,12.7
-401910193,2026-12-27T01:00Z,Phoenix Suns at Dallas Mavericks,4873153,Morez Johnson Jr.,points,12.5,-125,fanatics,10.2,55.7,0.2,2026-12-26T03:18Z,,,,,,,,,10.2
-401910188,2026-12-26T20:30Z,Charlotte Hornets at Atlanta Hawks,3032979,Dennis Schroder,points,10.5,-102,fanduel,9.6,50.6,0.1,2026-12-26T03:18Z,,,,,,,,"Coby White out, Moussa Diabate out (+21%)",9.6
+401909101,2026-12-26T03:30Z,Denver Nuggets at Golden State Warriors,4397040,Brandon Williams,points_rebounds,12.5,-115,fanduel,10.9,53.6,0.3,2026-12-26T01:37Z,2026-12-26T03:18Z,11.5,-108.0,11.5,-108.0,,,Teammates changed (-10%),10.9
+401910193,2026-12-27T01:00Z,Phoenix Suns at Dallas Mavericks,3907497,Dejounte Murray,assists,4.5,110,fanatics,3.6,49.5,3.9,2026-12-26T03:18Z,2026-12-26T04:21Z,4.5,-105,4.5,-105,,,Collin Gillespie back (-9%),3.6
+401910188,2026-12-26T20:30Z,Charlotte Hornets at Atlanta Hawks,4576060,Ryan Kalkbrenner,rebounds,7.5,114,fanduel,6.8,47.9,2.6,2026-12-26T03:18Z,2026-12-26T04:21Z,7.5,-112,7.5,-112,,,"Coby White out, Moussa Diabate out (+9%)",6.8
+401910191,2026-12-27T00:00Z,Toronto Raptors at Orlando Magic,3134908,Jakob Poeltl,rebounds,7.5,-105,fanatics,6.3,52.2,1.9,2026-12-26T03:18Z,2026-12-26T04:21Z,7.5,-105,7.5,-105,,,First game back,6.3
+401910190,2026-12-26T23:00Z,New Orleans Pelicans at Brooklyn Nets,3064514,Julius Randle,threes,1.5,130,fanatics,1.5,44.1,1.5,2026-12-26T03:18Z,2026-12-26T04:21Z,1.5,135,1.5,135,,,,1.5
+401910191,2026-12-27T00:00Z,Toronto Raptors at Orlando Magic,4395724,Immanuel Quickley,points,19.5,-120,fanatics,16.3,55.0,0.8,2026-12-26T03:18Z,2026-12-26T04:21Z,19.5,-120,19.5,-120,,,,16.3
+401910187,2026-12-26T18:00Z,Portland Trail Blazers at Washington Wizards,5142718,AJ Dybantsa,points,17.5,-101,draftkings,16.1,50.5,0.6,2026-12-26T03:18Z,2026-12-26T04:21Z,17.5,-101,17.5,-101,,,,16.1
+401910189,2026-12-26T22:00Z,Indiana Pacers at Utah Jazz,4395712,Andrew Nembhard,points,14.5,-110,fanatics,12.7,52.5,0.2,2026-12-26T03:18Z,2026-12-26T04:21Z,14.5,-110,14.5,-110,,,,12.7
+401910193,2026-12-27T01:00Z,Phoenix Suns at Dallas Mavericks,4873153,Morez Johnson Jr.,points,12.5,-125,fanatics,10.2,55.7,0.2,2026-12-26T03:18Z,2026-12-26T04:21Z,12.5,-125,12.5,-125,,,,10.2
+401910188,2026-12-26T20:30Z,Charlotte Hornets at Atlanta Hawks,3032979,Dennis Schroder,points,10.5,-102,fanduel,9.6,50.6,0.1,2026-12-26T03:18Z,2026-12-26T04:21Z,,,,,,,"Coby White out, Moussa Diabate out (+21%)",9.6
+401910192,2026-12-27T01:00Z,Detroit Pistons at Chicago Bulls,2595516,Norman Powell,points,22.5,-110,fanatics,18.4,54.0,3.1,2026-12-26T04:21Z,,,,,,,,"Caleb Wilson back, Patrick Williams back (-12%)",18.4
+401910192,2026-12-27T01:00Z,Detroit Pistons at Chicago Bulls,5107199,Daniss Jenkins,assists,5.5,-105,fanatics,4.4,52.6,2.7,2026-12-26T04:21Z,,,,,,,,,4.4
+401910192,2026-12-27T01:00Z,Detroit Pistons at Chicago Bulls,4871145,Josh Giddey,rebounds,7.5,-105,fanatics,6.4,51.9,1.3,2026-12-26T04:21Z,,,,,,,,"Caleb Wilson back, Patrick Williams back (-13%)",6.4
+401910192,2026-12-27T01:00Z,Detroit Pistons at Chicago Bulls,4684742,Ausar Thompson,assists,5.5,105,fanatics,5.0,49.1,0.7,2026-12-26T04:21Z,,,,,,,,,5.0
+401910192,2026-12-27T01:00Z,Detroit Pistons at Chicago Bulls,4711294,Matas Buzelis,rebounds,5.5,-115,fanatics,4.5,53.8,0.6,2026-12-26T04:21Z,,,,,,,,"Caleb Wilson back, Patrick Williams back (-9%)",4.5
+401910188,2026-12-26T20:30Z,Charlotte Hornets at Atlanta Hawks,4397020,Luguentz Dort,rebounds_assists,5.5,112,draftkings,5.3,47.4,0.5,2026-12-26T04:21Z,,,,,,,,Teammates changed (+9%),5.3
