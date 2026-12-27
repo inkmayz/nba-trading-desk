@@ -2,13 +2,13 @@ game_id,start,away,home,pick,side,line,book,model,gap,logged_at,latest,clv,away_
 401909101,2026-12-26T03:30Z,Denver Nuggets,Golden State Warriors,Under 236.5,under,236.5,betmgm,229.8,5.7,2026-12-24T07:05Z,236.5,-0.0,116.0,108.0,win
 401909099,2026-12-25T22:00Z,Philadelphia 76ers,Los Angeles Lakers,Over 223.5,over,223.5,betrivers,226.8,3.3,2026-12-24T07:05Z,219.5,-4.0,126.0,104.0,win
 401909097,2026-12-25T17:00Z,San Antonio Spurs,New York Knicks,Under 214.5,under,214.5,betrivers,211.3,3.2,2026-12-24T07:05Z,213.5,1.0,93.0,91.0,win
-401910188,2026-12-26T20:30Z,Charlotte Hornets,Atlanta Hawks,Over 214.5,over,214.5,draftkings,219.0,4.5,2026-12-26T03:18Z,211.5,-3.0,111,107,win
-401910189,2026-12-26T22:00Z,Indiana Pacers,Utah Jazz,Over 232.5,over,232.5,betway,237.2,3.7,2026-12-26T03:18Z,232.5,0.0,118,114,loss
-401910191,2026-12-27T00:00Z,Toronto Raptors,Orlando Magic,Over 215.5,over,215.5,betway,219.2,3.7,2026-12-26T05:17Z,216.5,1.0,84,94,loss
-401910193,2026-12-27T01:00Z,Phoenix Suns,Dallas Mavericks,Over 220.5,over,220.5,ballybet,225.0,3.5,2026-12-26T05:17Z,220.5,0.0,109,117,win
+401910188,2026-12-26T20:30Z,Charlotte Hornets,Atlanta Hawks,Over 214.5,over,214.5,draftkings,219.0,4.5,2026-12-26T03:18Z,211.5,-3.0,111.0,107.0,win
+401910189,2026-12-26T22:00Z,Indiana Pacers,Utah Jazz,Over 232.5,over,232.5,betway,237.2,3.7,2026-12-26T03:18Z,232.5,0.0,118.0,114.0,loss
+401910191,2026-12-27T00:00Z,Toronto Raptors,Orlando Magic,Over 215.5,over,215.5,betway,219.2,3.7,2026-12-26T05:17Z,216.5,1.0,84.0,94.0,loss
+401910193,2026-12-27T01:00Z,Phoenix Suns,Dallas Mavericks,Over 220.5,over,220.5,ballybet,225.0,3.5,2026-12-26T05:17Z,220.5,0.0,109.0,117.0,win
 401910195,2026-12-27T20:30Z,Oklahoma City Thunder,Houston Rockets,Over 216.5,over,216.5,draftkings,224.4,6.9,2026-12-26T23:58Z,219.5,3.0,,,
-401910206,2026-12-28T02:00Z,Memphis Grizzlies,Los Angeles Lakers,Over 220.5,over,220.5,fanduel,227.3,6.8,2026-12-27T01:37Z,221.5,1.0,,,
-401910197,2026-12-27T23:00Z,Charlotte Hornets,Miami Heat,Over 219.5,over,219.5,fanduel,224.3,4.8,2026-12-27T01:37Z,219.5,0.0,,,
-401910200,2026-12-27T23:00Z,Utah Jazz,Sacramento Kings,Over 233.5,over,233.5,fanduel,237.8,4.3,2026-12-27T01:37Z,235.0,1.5,,,
-401910199,2026-12-27T23:00Z,Milwaukee Bucks,Orlando Magic,Over 220.5,over,220.5,fanduel,224.7,4.2,2026-12-27T03:22Z,220.5,0.0,,,
-401910201,2026-12-28T00:00Z,Portland Trail Blazers,Detroit Pistons,Over 216.5,over,216.5,fanduel,220.0,3.5,2026-12-27T03:22Z,217.5,1.0,,,
+401910206,2026-12-28T02:00Z,Memphis Grizzlies,Los Angeles Lakers,Over 220.5,over,220.5,fanduel,227.3,6.8,2026-12-27T01:37Z,220.5,0.0,,,
+401910197,2026-12-27T23:00Z,Charlotte Hornets,Miami Heat,Over 219.5,over,219.5,fanduel,224.3,4.8,2026-12-27T01:37Z,216.5,-3.0,,,
+401910200,2026-12-27T23:00Z,Utah Jazz,Sacramento Kings,Over 233.5,over,233.5,fanduel,237.8,4.3,2026-12-27T01:37Z,234.5,1.0,,,
+401910199,2026-12-27T23:00Z,Milwaukee Bucks,Orlando Magic,Over 220.5,over,220.5,fanduel,224.7,4.2,2026-12-27T03:22Z,222.0,1.5,,,
+401910201,2026-12-28T00:00Z,Portland Trail Blazers,Detroit Pistons,Over 216.5,over,216.5,fanduel,220.0,3.5,2026-12-27T03:22Z,218.5,2.0,,,
