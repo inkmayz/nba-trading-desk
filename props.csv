@@ -140,4 +140,4 @@ game_id,start,game,athlete_id,player,prop,line,price,book,model,win_pct,edge,log
 401910205,2026-12-28T02:00Z,Philadelphia 76ers at LA Clippers,3912848,Dean Wade,points,5.5,-111,fanduel,5.0,52.7,0.2,2026-12-27T23:03Z,2026-12-28T00:00Z,5.5,-113.0,4.5,-128.0,,,,5.0
 401910204,2026-12-28T01:30Z,Minnesota Timberwolves at Golden State Warriors,3975,Stephen Curry,steals,0.5,165,draftkings,0.9,37.8,0.1,2026-12-28T00:00Z,,,,,,,,,0.9
 401910205,2026-12-28T02:00Z,Philadelphia 76ers at LA Clippers,4870562,Dominick Barlow,points,8.5,-103,draftkings,6.2,53.1,4.7,2026-12-28T01:48Z,,,,,,,,,6.2
-401910207,2026-12-29T00:30Z,New Orleans Pelicans at Toronto Raptors,5144091,Jeremiah Fears,assists,5.5,-105,fanatics,4.7,51.7,1.0,2026-12-28T01:48Z,2026-12-28T03:25Z,5.5,-105,5.5,-105,,,,4.7
+401910207,2026-12-29T00:30Z,New Orleans Pelicans at Toronto Raptors,5144091,Jeremiah Fears,assists,5.5,-105,fanatics,4.7,51.7,1.0,2026-12-28T01:48Z,2026-12-28T03:25Z,5.5,-105.0,5.5,-105,,,,4.7
