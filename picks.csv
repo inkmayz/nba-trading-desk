@@ -18,4 +18,4 @@ game_id,start,away,home,pick,side,line,book,model,gap,logged_at,latest,clv,away_
 401910219,2026-12-30T03:30Z,Houston Rockets,Los Angeles Lakers,Over 225.5,over,225.5,fanduel,229.9,4.4,2026-12-29T02:49Z,224.5,-1.0,,,
 401910212,2026-12-30T00:00Z,Orlando Magic,Charlotte Hornets,Over 205.5,over,205.5,fanduel,209.2,3.7,2026-12-29T02:49Z,204.5,-1.0,,,
 401910217,2026-12-30T03:00Z,Brooklyn Nets,Portland Trail Blazers,Over 221.5,over,221.5,betmgm,225.7,3.2,2026-12-29T02:49Z,223.5,2.0,,,
-401910220,2026-12-31T00:00Z,New Orleans Pelicans,Detroit Pistons,Over 220.5,over,220.5,fanduel,223.7,3.2,2026-12-30T00:04Z,,,,,
+401910220,2026-12-31T00:00Z,New Orleans Pelicans,Detroit Pistons,Over 220.5,over,220.5,fanduel,223.7,3.2,2026-12-30T00:04Z,220.5,0.0,,,
